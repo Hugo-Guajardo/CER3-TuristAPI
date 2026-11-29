@@ -11,20 +11,23 @@ class Categoria(models.Model):
 
 class Experiencia(models.Model):
     id_Exp = models.AutoField(primary_key=True)
-    catalogo = models.ForeignKey(Categoria, on_delete=models.CASCADE)
+    catalogo = models.ManyToManyField(Categoria)
 
-    nombre = models.CharField()
+    nombre = models.CharField(max_length=50)
     desc = models.TextField()
-    ubicacion = models.CharField()
+    ubicacion = models.CharField(max_length=100)
+    longitudo = models.FloatField(default=0)
+    latitud = models.FloatField(default=0)
 
     fecha = models.DateField()
     duracion = models.DurationField()
 
     img = models.URLField()
 
-    precio = models.FloatField()
+    precio = models.FloatField(default=0)
     MaxCap = models.IntegerField()
-    estado = models.CharField()
+    estado = models.BooleanField(default=True)
 
     def __str__(self):
-        return self.nombre
+        categoria = ", ".join(c.nombre for c in self.catalogo.all())
+        return self.nombre + ", " + categoria
