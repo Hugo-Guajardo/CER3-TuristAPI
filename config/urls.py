@@ -15,7 +15,7 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
 from django.contrib.auth import views as auth_views
 from reservas.forms import LoginForm
 from catalogo import views
@@ -27,4 +27,5 @@ urlpatterns = [
     path('catalogo/', views.catalogo, name='catalogo'),
     path('categoria/<int:id_categoria>', views.categoria , name='categoria'),
     path('experiencia/<int:id_experiencia>', views.experiencia, name='experiencia'),
+    path('reservas/', include('reservas.urls')),
 ]
