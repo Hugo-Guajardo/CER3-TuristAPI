@@ -28,3 +28,5 @@ class Experiencia(models.Model):
     MaxCap = models.IntegerField()
     estado = models.BooleanField(default=True)
 
+    def __str__(self):
+        return self.nombre
