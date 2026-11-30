@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block titulo %}Mis reservas{% endblock %}
+{% block contenido %}
+<h1 class="mb-4">Mis reservas</h1>
+
+{% if reservas %}
+<!--En celulares la tabla se desplaza de lado-->
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Experiencia</th>
+                <th>Fecha</th>
+                <th>Participantes</th>
+                <th>Costo total</th>
+                <th>Estado</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for reserva in reservas %}
+            <tr>
+                <td>{{ reserva.experiencia.nombre }}</td>
+                <td>{{ reserva.experiencia.fecha|date:"d/m/Y" }}</td>
+                <td>{{ reserva.participantes }}</td>
+                <!--Muestra el precio sin decimales -->
+                <td>${{ reserva.costo_total|floatformat:0 }}</td>
+                <td>
+                    {% if reserva.estado == 'ACTIVA' %}
+                    <span class="badge bg-success">Activa</span>
+                    {% else %}
+                    <span class="badge bg-secondary">Cancelada</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if reserva.estado == 'ACTIVA' %}
+                    <form method="post" action="{% url 'cancelar' reserva.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-outline-danger"
+                                onclick="return confirm('¿Seguro que quieres cancelar esta reserva?')">Cancelar</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p>Aún no tienes reservas.</p>
+{% endif %}
+{% endblock %}
