@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block contenido %}
+    <!-- FILTRO -->
+    <h2>Catalogo</h2>
+    <br><hr><br>
+    <!-- CATALOGO  -->
+    <main class="row">
+    {% for c in categoria%}
+        <div class="col-md-3 col-12 text-center">
+                <a href="{% url 'categoria' id_categoria=c.id_categoria %}">
+                    <div class="card shadow-sm mx-auto" style="max-width: 100%; height: auto;">
+                        <h3> {{ c.nombre }} </h3>
+                        <p> {{ c.desc }} </p>
+                    </div>
+                </a>
+        </div>
+        
+    {% endfor %}
+    </main>
+
+
+{% endblock %}

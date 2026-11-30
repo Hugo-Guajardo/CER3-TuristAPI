@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block contenido %}
+
+<main class="row">
+        <div class="col-lg-6 col-12">
+                <div class="card shadow-sm mx-auto" style="max-width: 100%; height: auto;">
+                    <h1 class="text-center">{{Nombre}}</h1>
+                    <strong>
+                    {{Categoria}}
+
+                    {{Desc}}<br>
+                    Ubicacion: {{Ubicacion}} Lat: {{Lat}} Lon: {{Long}} <br>
+                    
+                    Fecha: {{Fecha}} <br>
+                    Duracion: {{Duracion}} <br>
+
+                    Precio: {{Precio}} <br>
+
+                    Capacidad Maxima: {{MaxCap}} <br>
+                    Estado: {% if Estado == True %} Disponible {% else %} No disponible {%endif%} <br>
+                    </strong>
+                </div>
+
+        </div>
+
+        <div class="col-lg-6 col-12">
+            <img src="{{ Img }}" alt="Imagen" class="img-fluid rounded mx-auto d-block" style="max-width: 100%; height: auto;">
+        </div>
+</main>
+
+
+{% endblock %}

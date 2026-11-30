@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block contenido %}
+
+<h1>{{nombre}}</h1>
+{{desc}}
+<br><hr><br>
+
+<main class="row">
+    {% for exp in exps %}
+        <div class="col-md-3 col-12 text-center">
+            <a href="{% url 'experiencia' id_experiencia=exp.id_Exp %}">
+                <img src="{{ exp.img }}" alt="image" class="card-img-top">
+                <div class="card-body shadow-sm mx-auto" style="max-width: 100%; height: auto;">
+                    <h3> {{ exp.nombre }} </h3>
+                    <p> {{ exp.desc }} </p>
+                </div>
+            </a>
+        </div>
+    {% endfor %}
+</main>
+
+
+{% endblock %}

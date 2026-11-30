@@ -16,7 +16,7 @@ class Experiencia(models.Model):
     nombre = models.CharField(max_length=50)
     desc = models.TextField()
     ubicacion = models.CharField(max_length=100)
-    longitudo = models.FloatField(default=0)
+    longitud = models.FloatField(default=0)
     latitud = models.FloatField(default=0)
 
     fecha = models.DateField()
@@ -28,6 +28,3 @@ class Experiencia(models.Model):
     MaxCap = models.IntegerField()
     estado = models.BooleanField(default=True)
 
-    def __str__(self):
-        categoria = ", ".join(c.nombre for c in self.catalogo.all())
-        return self.nombre + ", " + categoria
