@@ -4,8 +4,59 @@
 
 {% block contenido %}
 
-<h1>{{nombre}}</h1>
-{{desc}}
+<h1 class="text-center">{{nombre}}</h1>
+<p class="text-center">{{desc}}</p>
+<br><hr><br>
+    <h2>Filtrar por: </h2>
+   <div class="row">
+    <form method="get">
+        <div class="row">
+            <div class="col-lg-6 col-12">
+                <label for="nombre">Nombre: </label>
+                <select name="nombre" id="nombre">
+                    <option value="">(Seleccione una opcion)</option>
+                    {% for nom in nombres_unicos %}
+                        <option value="{{ nom }}" {% if filtro_nombre == nom %}selected{% endif %}>{{ nom }}</option>
+                    {% endfor %}
+                </select>
+                <br>
+
+                <label for="fecha">Fecha: </label>
+                <select name="fecha" id="fecha">
+                    <option value="">(Seleccione una opcion)</option>
+                    {% for fec in fechas_unicas %}
+                        {% with fec_str=fec|date:"Y-m-d" %}
+                            <option value="{{ fec_str }}" {% if filtro_fecha == fec_str %}selected{% endif %}>{{ fec }}</option>
+                        {% endwith %}
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-lg-6 col-12">
+                <label for="estado">Estado: </label>
+                <select name="estado" id="estado">
+                    <option value="">(Seleccione una opcion)</option>
+                    <option value="False" {% if filtro_estado == "False" %}selected{% endif %}>No Disponible</option>
+                    <option value="True" {% if filtro_estado == "True" %}selected{% endif %}>Disponible</option>
+                </select>
+                <br>
+
+                <label for="valor">Valor: </label>
+                <select name="valor" id="valor">
+                    <option value="">(Seleccione una opcion)</option>
+                    {% for pre in precios_unicos %}
+                        {% with pre_str=pre|stringformat:"s" %}
+                            <option value="{{ pre_str }}" {% if filtro_valor == pre_str %}selected{% endif %}>{{ pre }}</option>
+                        {% endwith %}
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        <br>
+        <button type="submit">Filtrar</button>
+    </form>
+</div>
+
 <br><hr><br>
 
 <main class="row">
