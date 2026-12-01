@@ -1,7 +1,13 @@
 from django.shortcuts import render, get_list_or_404, redirect
 from catalogo.models import Categoria, Experiencia
+from catalogo.clima import obtener_clima
+from datetime import timedelta
+from django.utils import timezone
 
 # Create your views here.
+def index(request):
+    return render(request, 'catalogo/index.html')
+
 def catalogo(request):
     lista_categoria = Categoria.objects.all()
 
@@ -56,21 +62,44 @@ def categoria(request, id_categoria):
     return render(request, "catalogo/categoria.html", data)
 
 def experiencia(request, id_experiencia):
-    exp = get_list_or_404(Experiencia, id_Exp = id_experiencia)
-    experiencias= exp[0]
-    
-    data={
-        'Nombre':experiencias.nombre,
-        'Desc':experiencias.desc,
-        'Ubicacion':experiencias.ubicacion,
-        'Lat':experiencias.latitud,
-        'Long':experiencias.longitud,
-        'Fecha':experiencias.fecha,
-        'Estado':experiencias.estado,
-        'Img':experiencias.img,
-        'Precio':experiencias.precio,
-        'MaxCap':experiencias.MaxCap,
-        'Duracion':experiencias.duracion,
-        'Categoria':experiencias.catalogo,
+    exp = get_list_or_404(Experiencia, id_Exp=id_experiencia)
+    experiencias = exp[0]
+
+    clima = obtener_clima(experiencias.latitud, experiencias.longitud)
+    print("CLIMA EN VISTA:", clima)
+
+    fecha_raw = experiencias.fecha
+    if hasattr(fecha_raw, "date"):
+        if timezone.is_aware(fecha_raw):
+            fecha_exp = timezone.localtime(fecha_raw).date()
+        else:
+            fecha_exp = fecha_raw.date()
+    else:
+        fecha_exp = fecha_raw
+
+    hoy = timezone.localdate()
+    dentro_14_dias = bool(fecha_exp and (hoy <= fecha_exp <= hoy + timedelta(days=14)))
+    fecha_str = fecha_exp.isoformat() if fecha_exp else None
+
+    clima_dia = None
+    if isinstance(clima, list) and fecha_str:
+        clima_dia = next((d for d in clima if str(d.get("fecha"))[:10] == fecha_str), None)
+
+    data = {
+        "Nombre": experiencias.nombre,
+        "Desc": experiencias.desc,
+        "Ubicacion": experiencias.ubicacion,
+        "Lat": experiencias.latitud,
+        "Long": experiencias.longitud,
+        "Fecha": experiencias.fecha,
+        "Estado": experiencias.estado,
+        "Img": experiencias.img,
+        "Precio": experiencias.precio,
+        "MaxCap": experiencias.MaxCap,
+        "Duracion": experiencias.duracion,
+        "Categoria": experiencias.catalogo,
+        "Clima": clima,
+        "ClimaDia": clima_dia,
+        "Dentro14Dias": dentro_14_dias,
     }
-    return render(request, 'catalogo/experiencia.html', data)
+    return render(request, "catalogo/experiencia.html", data)

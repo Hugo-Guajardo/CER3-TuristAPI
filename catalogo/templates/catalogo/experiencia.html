@@ -7,8 +7,8 @@
         <div class="col-lg-6 col-12">
                 <div class="card shadow-sm mx-auto" style="max-width: 100%; height: auto;">
                     <h1 class="text-center">{{Nombre}}</h1>
-                    <strong>
-                    {{Categoria}}
+                    
+                    {{Categoria}} <br><br>
 
                     {{Desc}}<br>
                     Ubicacion: {{Ubicacion}} Lat: {{Lat}} Lon: {{Long}} <br>
@@ -20,7 +20,19 @@
 
                     Capacidad Maxima: {{MaxCap}} <br>
                     Estado: {% if Estado == True %} Disponible {% else %} No disponible {%endif%} <br>
-                    </strong>
+                    
+                    <br>
+
+                    {% if user.is_authenticated %}
+                    <form action="" method="post">
+                        {% csrf_token %}
+                            <button type="submit" class="btn btn-primary">Reservar</button>
+                    </form>
+                    {% else %}
+                    <form action="{% url 'login' %}" method="get">
+                        <button type="submit" class="btn btn-primary">Iniciar sesión para reservar</button>
+                    </form>
+                    {% endif %}
                 </div>
 
         </div>
@@ -29,6 +41,57 @@
             <img src="{{ Img }}" alt="Imagen" class="img-fluid rounded mx-auto d-block" style="max-width: 100%; height: auto;">
         </div>
 </main>
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow-sm mt-3">
+  <div class="card-body">
+    <h5 class="card-title">Pronóstico del tiempo</h5>
 
-
+    {% if ClimaDia %}
+      <p class="mb-1"><strong>Fecha:</strong> {{ ClimaDia.fecha }}</p>
+      <p class="mb-1"><strong>Condición:</strong> {{ ClimaDia.condicion }}</p>
+      <p class="mb-0">
+        <strong>Mínima:</strong> {{ ClimaDia.minima }} °C ·
+        <strong>Máxima:</strong> {{ ClimaDia.maxima }} °C
+      </p>
+    {% elif Dentro14Dias and Clima %}
+      <p class="mb-1"><strong>Fecha:</strong> {{ Clima.0.fecha }}</p>
+      <p class="mb-1"><strong>Condición:</strong> {{ Clima.0.condicion }}</p>
+      <p class="mb-0">
+        <strong>Mínima:</strong> {{ Clima.0.minima }} °C ·
+        <strong>Máxima:</strong> {{ Clima.0.maxima }} °C
+      </p>
+    {% else %}
+      <p class="text-muted mb-0">Pronóstico no disponible</p>
+    {% endif %}
+  </div>
+</div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow-sm mt-3">
+  <div class="card-header">
+    <strong>Pronóstico próximos 14 días</strong>
+  </div>
+  <div class="card-body">
+    {% if Clima %}
+      <div class="row g-2">
+        {% for dia in Clima %}
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="border rounded p-2 h-100">
+              <div class="fw-bold">{{ dia.fecha }}</div>
+              <div>{{ dia.condicion }}</div>
+              <small class="text-muted">Mín {{ dia.minima }} °C / Máx {{ dia.maxima }} °C</small>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="text-muted mb-0">Pronóstico no disponible</p>
+    {% endif %}
+  </div>
+</div>
+    </div>
+</div>
 {% endblock %}
