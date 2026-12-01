@@ -2,7 +2,71 @@
 {% load static %}
 
 {% block contenido %}
+<div class="container py-4">
+  <!-- Encabezado de bienvenida -->
+  <div class="p-4 mb-4 bg-light border rounded-3">
+    <h1 class="display-6 fw-bold mb-2">Explora experiencias turísticas</h1>
+    <p class="text-muted mb-3">
+      Descubre actividades disponibles y consulta el pronóstico del tiempo para los próximos días.
+    </p>
+    <a href="#experiencias-cercanas" class="btn btn-primary">Ver experiencias cercanas</a>
+  </div>
 
+  <!-- Experiencias cercanas al día actual (próximos 14 días) -->
+  <section id="experiencias-cercanas" class="mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="h4 mb-0">Experiencias cercanas al día actual</h2>
+      <span class="badge bg-secondary">Próximos 14 días</span>
+    </div>
 
+    {% if experiencias_cercanas %}
+      <div class="row g-4">
+        {% for item in experiencias_cercanas %}
+          {% with exp=item.experiencia|default:item clima=item.clima %}
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm">
+              {% if exp.img %}
+                <img src="{{ exp.img.url }}" class="card-img-top" alt="{{ exp.nombre }}" style="height: 180px; object-fit: cover;">
+              {% endif %}
 
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">{{ exp.nombre }}</h5>
+                <p class="card-text text-muted small mb-2">
+                  {{ exp.ubicacion }} · {{ exp.fecha }}
+                </p>
+                <p class="card-text small flex-grow-1">
+                  {{ exp.desc|truncatewords:18 }}
+                </p>
+
+                <!-- Bloque de clima -->
+                <div class="border rounded p-2 bg-light mb-3 small">
+                  <strong>Clima:</strong>
+                  {% if clima %}
+                    <span>{{ clima.condicion }} ({{ clima.minima }}°C / {{ clima.maxima }}°C)</span>
+                  {% else %}
+                    <span class="text-muted">Pronóstico no disponible</span>
+                  {% endif %}
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mt-auto">
+                  <span class="fw-bold">${{ exp.precio }}</span>
+                  {% if exp.id_Exp %}
+                    <a href="{% url 'experiencia' exp.id_Exp %}" class="btn btn-sm btn-outline-primary">
+                      Ver detalle
+                    </a>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+          {% endwith %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="alert alert-info mb-0">
+        No hay experiencias programadas para los próximos días.
+      </div>
+    {% endif %}
+  </section>
+</div>
 {% endblock %}

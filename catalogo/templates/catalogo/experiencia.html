@@ -7,9 +7,10 @@
         <div class="col-lg-6 col-12">
                 <div class="card shadow-sm mx-auto" style="max-width: 100%; height: auto;">
                     <h1 class="text-center">{{Nombre}}</h1>
-                    
-                    {{Categoria}} <br><br>
-
+                    {% for c in Categoria.all %}
+                        {{c.nombre}}
+                    {% endfor %}
+                    <br><br><br>
                     {{Desc}}<br>
                     Ubicacion: {{Ubicacion}} Lat: {{Lat}} Lon: {{Long}} <br>
                     
