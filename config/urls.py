@@ -28,4 +28,5 @@ urlpatterns = [
     path('categoria/<int:id_categoria>', views.categoria , name='categoria'),
     path('experiencia/<int:id_experiencia>', views.experiencia, name='experiencia'),
     path('reservas/', include('reservas.urls')),
+    path('api/', include('api.urls')),
 ]
