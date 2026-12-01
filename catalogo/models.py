@@ -28,5 +28,10 @@ class Experiencia(models.Model):
     MaxCap = models.IntegerField()
     estado = models.BooleanField(default=True)
 
+    @property
+    def cupos_disponibles(self):
+        from reservas.models import cupos_disponibles
+        return cupos_disponibles(self)
+
     def __str__(self):
         return self.nombre

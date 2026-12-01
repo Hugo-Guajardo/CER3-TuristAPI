@@ -25,7 +25,7 @@
                     <br>
 
                     {% if user.is_authenticated %}
-                    <form action="" method="post">
+                    <form action="{% url 'reservar' id_Exp %}" method="post">
                         {% csrf_token %}
                             <button type="submit" class="btn btn-primary">Reservar</button>
                     </form>

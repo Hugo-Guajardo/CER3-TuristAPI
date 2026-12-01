@@ -124,7 +124,11 @@ def experiencia(request, id_experiencia):
     if isinstance(clima, list) and fecha_str:
         clima_dia = next((d for d in clima if str(d.get("fecha"))[:10] == fecha_str), None)
 
+    print(experiencias.cupos_disponibles)  # Debugging line to check cupos_disponibles
+
+
     data = {
+        'id_Exp': experiencias.id_Exp,
         "Nombre": experiencias.nombre,
         "Desc": experiencias.desc,
         "Ubicacion": experiencias.ubicacion,
@@ -134,7 +138,7 @@ def experiencia(request, id_experiencia):
         "Estado": experiencias.estado,
         "Img": experiencias.img,
         "Precio": experiencias.precio,
-        "MaxCap": experiencias.MaxCap,
+        "MaxCap": experiencias.cupos_disponibles, 
         "Duracion": experiencias.duracion,
         "Categoria": experiencias.catalogo,
         "Clima": clima,

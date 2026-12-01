@@ -4,4 +4,22 @@ a{
 }
 .card{
     padding: 30px !important; 
+    margin: 20px !important;
+}
+
+.card .card-img-top {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.row > [class*="col-"] {
+  display: flex;
+}
+
+.row > [class*="col-"] > .card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
