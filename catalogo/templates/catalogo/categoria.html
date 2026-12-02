@@ -56,20 +56,27 @@
 
 <br><hr><br>
 
-<main class="row">
+<main class="row g-4">
     {% for exp in exps %}
-        <div class="col-md-3 col-12 text-center">
-            <a href="{% url 'experiencia' id_experiencia=exp.id_Exp %}">
-                <img src="{{ exp.img }}" alt="image" class="card-img-top">
-                <div class="card-body shadow-sm mx-auto" style="max-width: 100%; height: auto;">
-                    <h3> {{ exp.nombre }} </h3>
-                    <p class="small mb-1">{{ exp.fecha|date:"d/m/Y" }} · Cupos: {{ exp.cupos_disponibles }}</p>
-                    {% if hoy <= exp.fecha and exp.fecha <= limite %}<span class="badge bg-info">Próxima</span>{% endif %}
-                    {% if exp.cupos_disponibles > 0 %}<span class="badge bg-success">Con cupos</span>{% else %}<span class="badge bg-secondary">Sin cupos</span>{% endif %}
-                    <p> {{ exp.desc }} </p>
+    <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card h-100 shadow-sm">
+            <div class="ratio ratio-4x3">
+                <img src="{{ exp.img }}" alt="{{ exp.nombre }}" class="card-img-top object-fit-cover">
+            </div>
+            <div class="card-body d-flex flex-column">
+                <h3 class="h5 card-title">{{ exp.nombre }}</h3>
+                <p class="small text-muted mb-2">{{ exp.ubicacion }} · {{ exp.fecha|date:"d/m/Y" }}</p>
+                <div class="mb-2">
+                    {% if hoy <= exp.fecha and exp.fecha <= limite %}<span class="badge text-bg-info">Próxima</span>{% endif %}
+                    {% if exp.cupos_disponibles > 0 %}<span class="badge bg-success">{{ exp.cupos_disponibles }} cupos</span>{% else %}<span class="badge bg-secondary">Sin cupos</span>{% endif %}
                 </div>
-            </a>
+                <p class="card-text small">{{ exp.desc|truncatewords:18 }}</p>
+                <a href="{% url 'experiencia' id_experiencia=exp.id_Exp %}" class="btn btn-primary mt-auto">Ver detalle</a>
+            </div>
         </div>
+    </div>
+    {% empty %}
+    <p>No hay experiencias que coincidan con la búsqueda.</p>
     {% endfor %}
 </main>
 
