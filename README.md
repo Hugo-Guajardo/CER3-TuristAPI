@@ -127,5 +127,5 @@ Content-Type: application/json
 - `config/`: configuración y URLs del proyecto.
 - `catalogo/`: modelos de categorías y experiencias, catálogo, detalle y servicio del clima.
 - `reservas/`: modelo de reservas, login y logout, reservar, mis reservas y cancelar.
-- `api/`: API REST con Django REST Framework.git add README.md
+- `api/`: API REST con Django REST Framework.
 - `templates/` y `static/`: plantilla base, login y archivos estáticos.
