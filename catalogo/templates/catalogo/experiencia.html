@@ -25,15 +25,12 @@
                     
                     <br>
 
-                    {% if user.is_authenticated %}
-                    <form action="{% url 'reservar' id_Exp %}" method="post">
-                        {% csrf_token %}
-                            <button type="submit" class="btn btn-primary">Reservar</button>
-                    </form>
+                    {% if Estado %}
+                        <a href="{% url 'reservar' id_Exp %}" class="btn btn-primary">
+                            {% if user.is_authenticated %}Reservar{% else %}Iniciar sesión para reservar{% endif %}
+                        </a>
                     {% else %}
-                    <form action="{% url 'login' %}" method="get">
-                        <button type="submit" class="btn btn-primary">Iniciar sesión para reservar</button>
-                    </form>
+                        <p class="text-muted">Sin cupos disponibles</p>
                     {% endif %}
                 </div>
 
@@ -56,13 +53,7 @@
         <strong>Mínima:</strong> {{ ClimaDia.minima }} °C ·
         <strong>Máxima:</strong> {{ ClimaDia.maxima }} °C
       </p>
-    {% elif Dentro14Dias and Clima %}
-      <p class="mb-1"><strong>Fecha:</strong> {{ Clima.0.fecha }}</p>
-      <p class="mb-1"><strong>Condición:</strong> {{ Clima.0.condicion }}</p>
-      <p class="mb-0">
-        <strong>Mínima:</strong> {{ Clima.0.minima }} °C ·
-        <strong>Máxima:</strong> {{ Clima.0.maxima }} °C
-      </p>
+    
     {% else %}
       <p class="text-muted mb-0">Pronóstico no disponible</p>
     {% endif %}

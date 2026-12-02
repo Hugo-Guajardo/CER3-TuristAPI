@@ -47,9 +47,7 @@ def catalogo(request):
 def categoria(request, id_categoria):
     cat = get_list_or_404(Categoria, id_categoria=id_categoria)
 
-    base_qs = Experiencia.objects.filter(
-        catalogo__id_categoria=id_categoria
-    ).distinct()
+    base_qs = Experiencia.objects.filter(estado=True, catalogo__id_categoria=id_categoria).distinct()
 
     nombres_unicos = sorted({exp.nombre for exp in base_qs if exp.nombre})
     fechas_unicas = sorted({exp.fecha for exp in base_qs if exp.fecha})
@@ -102,7 +100,7 @@ def categoria(request, id_categoria):
     return render(request, "catalogo/categoria.html", data)
 
 def experiencia(request, id_experiencia):
-    exp = get_list_or_404(Experiencia, id_Exp=id_experiencia)
+    exp = get_list_or_404(Experiencia, id_Exp=id_experiencia, estado=True)
     experiencias = exp[0]
 
     clima = obtener_clima(experiencias.latitud, experiencias.longitud)
@@ -143,7 +141,7 @@ def experiencia(request, id_experiencia):
         "MaxCap": experiencias.cupos_disponibles, 
         "Duracion": experiencias.duracion,
         "Categoria": experiencias.catalogo,
-        "Clima": clima,
+        "Clima": clima if dentro_14_dias else [],
         "ClimaDia": clima_dia,
         "Dentro14Dias": dentro_14_dias,
     }
