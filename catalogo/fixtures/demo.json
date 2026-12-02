@@ -1,0 +1,128 @@
+[
+{
+  "model": "catalogo.categoria",
+  "pk": 1,
+  "fields": {
+    "nombre": "Aventura",
+    "desc": "Actividades con adrenalina y deporte al aire libre: ascensos, kayak, trekking y paseos en bote."
+  }
+},
+{
+  "model": "catalogo.categoria",
+  "pk": 2,
+  "fields": {
+    "nombre": "Naturaleza",
+    "desc": "Experiencias para conectar con paisajes, cielos y ecosistemas únicos de Chile, guiadas por expertos locales."
+  }
+},
+{
+  "model": "catalogo.categoria",
+  "pk": 3,
+  "fields": {
+    "nombre": "Cultura",
+    "desc": "Recorridos patrimoniales, museos, arquitectura histórica y tradiciones de cada zona."
+  }
+},
+{
+  "model": "catalogo.experiencia",
+  "pk": 1,
+  "fields": {
+    "nombre": "Volcán Villarrica",
+    "desc": "Ascenso guiado al cráter del volcán Villarrica, con equipo de montaña incluido y vistas al lago y a la cordillera. Incluye guías certificados y seguro.",
+    "ubicacion": "Pucón",
+    "longitud": -71.95,
+    "latitud": -39.28,
+    "fecha": "2026-12-05",
+    "duracion": "08:00:00",
+    "img": "https://th.bing.com/th/id/OIP.fu-nTEM2ce8ncl0Eec1LAgHaEK?w=302&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
+    "precio": 45000.0,
+    "MaxCap": 10,
+    "estado": true,
+    "catalogo": [
+      1,
+      2
+    ]
+  }
+},
+{
+  "model": "catalogo.experiencia",
+  "pk": 2,
+  "fields": {
+    "nombre": "Tour Astronómico",
+    "desc": "Observación del cielo austral con telescopios y guía especializado, en uno de los cielos más limpios del planeta.",
+    "ubicacion": "San Pedro de Atacama",
+    "longitud": -68.2,
+    "latitud": -22.91,
+    "fecha": "2026-12-06",
+    "duracion": "03:00:00",
+    "img": "https://th.bing.com/th/id/OIP.FFqdTxP6fbI20yXSv9yFDAHaHa?w=189&h=187&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
+    "precio": 30000.0,
+    "MaxCap": 15,
+    "estado": false,
+    "catalogo": [
+      2
+    ]
+  }
+},
+{
+  "model": "catalogo.experiencia",
+  "pk": 3,
+  "fields": {
+    "nombre": "Paseo en Bote",
+    "desc": "Recorrido en bote por la bahía de Valparaíso, con vistas a los cerros, el puerto y la vida marina.",
+    "ubicacion": "Valparaíso",
+    "longitud": -71.62,
+    "latitud": -33.05,
+    "fecha": "2026-11-20",
+    "duracion": "02:00:00",
+    "img": "https://th.bing.com/th/id/OIP.qwj7XcnE2YCe6_8WycSEGwHaE8?w=235&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
+    "precio": 15000.0,
+    "MaxCap": 20,
+    "estado": true,
+    "catalogo": [
+      1
+    ]
+  }
+},
+{
+  "model": "catalogo.experiencia",
+  "pk": 4,
+  "fields": {
+    "nombre": "Kayak en Lago",
+    "desc": "Travesía en kayak por el lago Llanquihue con vista al volcán Osorno, apta para principiantes.",
+    "ubicacion": "Puerto Varas",
+    "longitud": -72.99,
+    "latitud": -41.32,
+    "fecha": "2026-12-28",
+    "duracion": "03:00:00",
+    "img": "https://th.bing.com/th/id/OIP.altrZDAudavxPRoukAM-FAHaEx?w=303&h=195&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
+    "precio": 25000.0,
+    "MaxCap": 8,
+    "estado": true,
+    "catalogo": [
+      1
+    ]
+  }
+},
+{
+  "model": "catalogo.experiencia",
+  "pk": 5,
+  "fields": {
+    "nombre": "Trekking Torres del Paine",
+    "desc": "Caminata guiada hasta el mirador de las Torres, en el Parque Nacional Torres del Paine, con almuerzo de campo incluido.",
+    "ubicacion": "Torres del Paine",
+    "longitud": -73.0,
+    "latitud": -51.0,
+    "fecha": "2026-12-12",
+    "duracion": "09:00:00",
+    "img": "https://th.bing.com/th/id/OIP.hYKfqCdiqWJ_9EMFZtIUvAHaE7?w=261&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
+    "precio": 85000.0,
+    "MaxCap": 4,
+    "estado": true,
+    "catalogo": [
+      1,
+      2
+    ]
+  }
+}
+]
