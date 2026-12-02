@@ -3,43 +3,37 @@
 
 {% block contenido %}
 
-<main class="row">
-        <div class="col-lg-6 col-12">
-                <div class="card shadow-sm mx-auto" style="max-width: 100%; height: auto;">
-                    <h1 class="text-center">{{Nombre}}</h1>
-                    {% for c in Categoria.all %}
-                        {{c.nombre}}
-                    {% endfor %}
-                    <br><br><br>
-                    {{Desc}}<br>
-                    Ubicacion: {{Ubicacion}} Lat: {{Lat}} Lon: {{Long}} <br>
-                    
-                    Fecha: {{Fecha}} <br>
-                    Duracion: {{Duracion}} <br>
-
-                    Precio: {{Precio}} <br>
-
-                    Cupos disponibles: {{MaxCap}} <br>
-                    
-                    Estado: {% if Estado == True %} Disponible {% else %} No disponible {%endif%} <br>
-                    
-                    <br>
-
-                    {% if Estado %}
-                        <a href="{% url 'reservar' id_Exp %}" class="btn btn-primary">
-                            {% if user.is_authenticated %}Reservar{% else %}Iniciar sesión para reservar{% endif %}
-                        </a>
-                    {% else %}
-                        <p class="text-muted">Sin cupos disponibles</p>
-                    {% endif %}
-                </div>
-
+<main class="row g-4 align-items-start">
+    <div class="col-lg-6 col-12">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h1 class="h2">{{ Nombre }}</h1>
+                <p>
+                    {% for c in Categoria.all %}<span class="badge me-1">{{ c.nombre }}</span>{% endfor %}
+                </p>
+                <p>{{ Desc }}</p>
+                <ul class="list-unstyled">
+                    <li><strong>Ubicación:</strong> {{ Ubicacion }} ({{ Lat }}, {{ Long }})</li>
+                    <li><strong>Fecha:</strong> {{ Fecha|date:"d/m/Y" }}</li>
+                    <li><strong>Duración:</strong> {{ Duracion }}</li>
+                    <li><strong>Precio por persona:</strong> ${{ Precio|floatformat:0 }}</li>
+                    <li><strong>Cupos disponibles:</strong> {{ MaxCap }}</li>
+                </ul>
+                {% if Estado %}
+                    <a href="{% url 'reservar' id_Exp %}" class="btn btn-primary w-100">
+                        {% if user.is_authenticated %}Reservar{% else %}Iniciar sesión para reservar{% endif %}
+                    </a>
+                {% else %}
+                    <p class="text-muted mb-0">Sin cupos disponibles</p>
+                {% endif %}
+            </div>
         </div>
-
-        <div class="col-lg-6 col-12">
-            <img src="{{ Img }}" alt="Imagen" class="img-fluid rounded mx-auto d-block" style="max-width: 100%; height: auto;">
-        </div>
+    </div>
+    <div class="col-lg-6 col-12">
+        <img src="{{ Img }}" alt="{{ Nombre }}" class="img-fluid rounded w-100">
+    </div>
 </main>
+
 <div class="row">
     <div class="col-12">
         <div class="card shadow-sm mt-3">
