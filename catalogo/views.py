@@ -1,4 +1,4 @@
-from django.shortcuts import render, get_list_or_404, redirect
+from django.shortcuts import render, get_list_or_404
 from catalogo.models import Categoria, Experiencia
 from catalogo.clima import obtener_clima
 from datetime import timedelta
