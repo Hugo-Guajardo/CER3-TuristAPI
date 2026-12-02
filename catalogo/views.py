@@ -4,6 +4,7 @@ from catalogo.clima import obtener_clima
 from datetime import timedelta
 from django.utils import timezone
 from decimal import Decimal, InvalidOperation
+from django.db.models import Q
 
 
 def _parse_coord(valor):
@@ -70,8 +71,14 @@ def categoria(request, id_categoria):
     nombre_filtro = request.GET.get("nombre", "").strip()
     fecha_filtro = request.GET.get("fecha", "").strip()
     ubicacion_filtro = request.GET.get("ubicacion", "").strip()
+    q = request.GET.get("q", "").strip()
+    hoy = timezone.localdate()
+    limite = hoy + timedelta(days=14)
 
     resultados = base_qs
+
+    if q:
+        resultados = resultados.filter(Q(nombre__icontains=q) | Q(desc__icontains=q))
 
     if nombre_filtro:
         resultados = resultados.filter(nombre=nombre_filtro)
@@ -96,6 +103,9 @@ def categoria(request, id_categoria):
         "filtro_nombre": nombre_filtro,
         "filtro_fecha": fecha_filtro,
         "filtro_ubicacion": ubicacion_filtro,
+        "filtro_q": q,
+        "hoy": hoy,
+        "limite": limite,
     }
     return render(request, "catalogo/categoria.html", data)
 

@@ -11,6 +11,10 @@
    <div class="row">
     <form method="get">
   <div class="row">
+    <div class="col-12 mb-3">
+      <label for="q">Buscar:</label>
+      <input type="text" name="q" id="q" class="form-control" value="{{ filtro_q }}" placeholder="Nombre o descripción">
+    </div>
     <div class="col-lg-4 col-12">
       <label for="nombre">Nombre:</label>
       <select name="nombre" id="nombre" class="form-select">
@@ -59,6 +63,9 @@
                 <img src="{{ exp.img }}" alt="image" class="card-img-top">
                 <div class="card-body shadow-sm mx-auto" style="max-width: 100%; height: auto;">
                     <h3> {{ exp.nombre }} </h3>
+                    <p class="small mb-1">{{ exp.fecha|date:"d/m/Y" }} · Cupos: {{ exp.cupos_disponibles }}</p>
+                    {% if hoy <= exp.fecha and exp.fecha <= limite %}<span class="badge bg-info">Próxima</span>{% endif %}
+                    {% if exp.cupos_disponibles > 0 %}<span class="badge bg-success">Con cupos</span>{% else %}<span class="badge bg-secondary">Sin cupos</span>{% endif %}
                     <p> {{ exp.desc }} </p>
                 </div>
             </a>
