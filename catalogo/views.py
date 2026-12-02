@@ -1,9 +1,10 @@
-from django.shortcuts import render, get_list_or_404, redirect
+from django.shortcuts import render, get_list_or_404
 from catalogo.models import Categoria, Experiencia
 from catalogo.clima import obtener_clima
 from datetime import timedelta
 from django.utils import timezone
 from decimal import Decimal, InvalidOperation
+from django.db.models import Q
 
 
 def _parse_coord(valor):
@@ -47,9 +48,7 @@ def catalogo(request):
 def categoria(request, id_categoria):
     cat = get_list_or_404(Categoria, id_categoria=id_categoria)
 
-    base_qs = Experiencia.objects.filter(
-        catalogo__id_categoria=id_categoria
-    ).distinct()
+    base_qs = Experiencia.objects.filter(estado=True, catalogo__id_categoria=id_categoria).distinct()
 
     nombres_unicos = sorted({exp.nombre for exp in base_qs if exp.nombre})
     fechas_unicas = sorted({exp.fecha for exp in base_qs if exp.fecha})
@@ -72,8 +71,14 @@ def categoria(request, id_categoria):
     nombre_filtro = request.GET.get("nombre", "").strip()
     fecha_filtro = request.GET.get("fecha", "").strip()
     ubicacion_filtro = request.GET.get("ubicacion", "").strip()
+    q = request.GET.get("q", "").strip()
+    hoy = timezone.localdate()
+    limite = hoy + timedelta(days=14)
 
     resultados = base_qs
+
+    if q:
+        resultados = resultados.filter(Q(nombre__icontains=q) | Q(desc__icontains=q))
 
     if nombre_filtro:
         resultados = resultados.filter(nombre=nombre_filtro)
@@ -98,11 +103,14 @@ def categoria(request, id_categoria):
         "filtro_nombre": nombre_filtro,
         "filtro_fecha": fecha_filtro,
         "filtro_ubicacion": ubicacion_filtro,
+        "filtro_q": q,
+        "hoy": hoy,
+        "limite": limite,
     }
     return render(request, "catalogo/categoria.html", data)
 
 def experiencia(request, id_experiencia):
-    exp = get_list_or_404(Experiencia, id_Exp=id_experiencia)
+    exp = get_list_or_404(Experiencia, id_Exp=id_experiencia, estado=True)
     experiencias = exp[0]
 
     clima = obtener_clima(experiencias.latitud, experiencias.longitud)
@@ -143,7 +151,7 @@ def experiencia(request, id_experiencia):
         "MaxCap": experiencias.cupos_disponibles, 
         "Duracion": experiencias.duracion,
         "Categoria": experiencias.catalogo,
-        "Clima": clima,
+        "Clima": clima if dentro_14_dias else [],
         "ClimaDia": clima_dia,
         "Dentro14Dias": dentro_14_dias,
     }
