@@ -20,7 +20,7 @@ Requiere Python 3.11 o superior.
 
 1. Clonar el repositorio y entrar a la carpeta:
    ```
-   git clone [https://github.com/Hugo-Guajardo/CER3-TuristAPI.git]
+   git clone https://github.com/Hugo-Guajardo/CER3-TuristAPI.git
    cd CER3-TuristAPI
    ```
 2. Crear y activar el entorno virtual:
@@ -128,4 +128,4 @@ Content-Type: application/json
 - `catalogo/`: modelos de categorías y experiencias, catálogo, detalle y servicio del clima.
 - `reservas/`: modelo de reservas, login y logout, reservar, mis reservas y cancelar.
 - `api/`: API REST con Django REST Framework.git add README.md
-- `templates/` y `static/`: plantilla base, login y archivos estáticos.git add README.md
+- `templates/` y `static/`: plantilla base, login y archivos estáticos.
